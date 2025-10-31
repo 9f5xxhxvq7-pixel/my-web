@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محول الدولار والريال</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      background: linear-gradient(to bottom right, #ccf3d3, #eaffea);
+      text-align: center;
+      padding: 60px;
+      direction: rtl;
+      color: #044d29;
+    }
+    h1 {
+      color: #1b7a33;
+      margin-bottom: 25px;
+    }
+    select, input, button {
+      font-size: 18px;
+      padding: 10px;
+      margin: 8px;
+      border-radius: 10px;
+      border: 1px solid #a2d5a2;
+    }
+    button {
+      background-color: #1b7a33;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #146527;
+    }
+    .result {
+      font-size: 22px;
+      color: #033d1c;
+      margin-top: 20px;
+    }
+    footer {
+      margin-top: 50px;
+      font-size: 14px;
+      color: #0a3515;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💱 محول الدولار والريال</h1>
+  <p>حوّل بين الدولار الأمريكي (USD) والريال السعودي (SAR)</p>
+
+  <select id="direction">
+    <option value="usdToSar">من دولار إلى ريال</option>
+    <option value="sarToUsd">من ريال إلى دولار</option>
+  </select>
+
+  <input type="number" id="amount" placeholder="أدخل المبلغ" />
+  <button onclick="convert()">تحويل</button>
+
+  <div class="result" id="result"></div>
+
+  <footer>© 2025 — Programmed by 3atb</footer>
+
+  <script>
+    function convert() {
+      const amount = document.getElementById("amount").value;
+      const direction = document.getElementById("direction").value;
+      const rate = 3.75;
+      let resultText = "";
+
+      if (amount === "" || amount < 0) {
+        resultText = "الرجاء إدخال رقم صحيح";
+      } else if (direction === "usdToSar") {
+        const sar = (amount * rate).toFixed(2);
+        resultText = `${amount} دولار = ${sar} ريال سعودي`;
+      } else {
+        const usd = (amount / rate).toFixed(2);
+        resultText = `${amount} ريال = ${usd} دولار أمريكي`;
+      }
+
+      document.getElementById("result").innerText = resultText;
+    }
+  </script>
+</body>
+</html>
